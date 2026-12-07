@@ -247,20 +247,71 @@ body { margin: 0; background: var(--zs-bg); }
   .zs-dot, .zs-more, .zs-plus { transition: none; }
 }
 /* ===== ZEITSTRAHL: STYLES ENDE ===== */
+
+/* ===== RUNDGANG-NAVIGATION (rn-) ===== */
+:root { --rn-ink: #1d1d1f; --rn-muted: #6e6e73; --rn-bg: #f5f5f7; --rn-rule: #d2d2d7; }
+@media (prefers-color-scheme: dark) { :root { --rn-ink: #f5f5f7; --rn-muted: #a1a1a6; --rn-bg: #000000; --rn-rule: #424245; } }
+.rn { position: relative; z-index: 40; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.rn-bar { max-width: 1024px; margin: 0 auto; height: 48px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1; }
+.rn-brand { font-weight: 600; color: var(--rn-ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.rn-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.rn-links a { color: var(--rn-ink); text-decoration: none; opacity: 0.72; white-space: nowrap; }
+.rn-links a:hover { opacity: 1; }
+.rn-links a[aria-current="page"] { opacity: 1; font-weight: 600; }
+.rn-toggle { display: none; position: relative; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; cursor: pointer; color: var(--rn-ink); }
+.rn-toggle span { position: absolute; left: 13px; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rn-toggle span:first-child { top: 18px; }
+.rn-toggle span:last-child { top: 25px; }
+.rn-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.rn-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.rn-menu { display: none; position: absolute; left: 0; right: 0; top: 48px; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow-y: auto; background: var(--rn-bg); padding: 12px 22px 40px; }
+.rn-menu ul { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; }
+.rn-menu li + li { border-top: 1px solid var(--rn-rule); }
+.rn-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 4px; color: var(--rn-ink); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+.rn-menu a small { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--rn-muted); white-space: nowrap; }
+.rn-menu a[aria-current="page"] { color: #0071e3; }
+html.rn-lock, html.rn-lock body { overflow: hidden; }
+@media (max-width: 880px) {
+  .rn-links { display: none; }
+  .rn-toggle { display: block; }
+  .rn-menu[data-open="true"] { display: block; }
+}
+@media (max-width: 400px) { .rn-bar { padding: 0 16px; } .rn-menu { padding: 8px 16px 40px; } }
+@media (prefers-reduced-motion: reduce) { .rn-toggle span { transition: none; } }
+/* ===== ENDE NAVIGATION ===== */
 </style>
 </head>
 <body>
 <!-- ===== ZEITSTRAHL: INHALT START ===== -->
 <div class="zs-root" id="zs" data-zs-mode="true">
 
-  <nav class="zs-nav" aria-label="Seiten">
-    <a class="zs-brand" href="index.html">Alles relativ?</a>
-    <ul>
-      <li><a href="#zs" aria-current="page">Zeitstrahl</a></li>
+  <nav class="rn" aria-label="Rundgang">
+  <div class="rn-bar">
+    <a class="rn-brand" href="index.html">Alles relativ?</a>
+    <ul class="rn-links">
+      <li><a href="Zeitstrahl.html" aria-current="page">Zeitstrahl</a></li>
+      <li><a href="Tempolimit.html">Tempolimit</a></li>
       <li><a href="Myonen.html">Myonen</a></li>
+      <li><a href="Sternenflug.html">Sternenflug</a></li>
+      <li><a href="Schwarze-Loecher.html">Schwarze Löcher</a></li>
+      <li><a href="Atomuhren.html">Atomuhren</a></li>
       <li><a href="GPS-Rechner.html">GPS-Rechner</a></li>
     </ul>
-  </nav>
+    <button class="rn-toggle" type="button" aria-expanded="false" aria-controls="rn-menu" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+  <div class="rn-menu" id="rn-menu" data-open="false">
+    <ul>
+      <li><a href="index.html">Übersicht <small>Alle Stationen</small></a></li>
+      <li><a href="Zeitstrahl.html" aria-current="page">Zeitstrahl <small>1687–1919</small></a></li>
+      <li><a href="Tempolimit.html">Tempolimit <small>Station 1</small></a></li>
+      <li><a href="Myonen.html">Myonen <small>Station 3</small></a></li>
+      <li><a href="Sternenflug.html">Sternenflug <small>Station 4</small></a></li>
+      <li><a href="Schwarze-Loecher.html">Schwarze Löcher <small>Station 8</small></a></li>
+      <li><a href="Atomuhren.html">Atomuhren <small>Station 9</small></a></li>
+      <li><a href="GPS-Rechner.html">GPS-Rechner <small>Station 9</small></a></li>
+    </ul>
+  </div>
+</nav>
 
   <header class="zs-hero">
     <p class="zs-eyebrow">Zeitstrahl</p>
@@ -299,9 +350,10 @@ body { margin: 0; background: var(--zs-bg); }
 
   <section class="zs-next" aria-label="Weiter im Rundgang">
     <div class="zs-next-tile">
-      <h2>Ohne Einstein kein GPS.</h2>
-      <p>Probier aus, wie schnell Satellitenuhren aus dem Takt geraten, wenn man die Relativitätstheorie ignoriert.</p>
-      <a class="zs-btn" href="GPS-Rechner.html">Zum GPS-Rechner</a>
+      <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:#a1a1a6">Weiter mit Station 1</p>
+      <h2>Nichts ist schneller als Licht.</h2>
+      <p>Wirf einen Ball aus einem fast lichtschnellen Zug – und sieh, warum er das Licht nie überholt.</p>
+      <a class="zs-btn" href="Tempolimit.html">Zum Tempolimit</a>
     </div>
   </section>
 
@@ -750,6 +802,22 @@ body { margin: 0; background: var(--zs-bg); }
   reveal();
 })();
 /* ===== ZEITSTRAHL: SKRIPT ENDE ===== */
+</script>
+<script>
+/* Rundgang-Navigation: Menü auf schmalen Bildschirmen */
+(function () {
+  var b = document.querySelector('.rn-toggle'), m = document.getElementById('rn-menu');
+  if (!b || !m) return;
+  function set(open) {
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    m.setAttribute('data-open', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('rn-lock', open);
+  }
+  b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 880) set(false); });
+})();
 </script>
 </body>
 </html>
