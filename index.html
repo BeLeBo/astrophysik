@@ -115,6 +115,20 @@ h1 { font-size: clamp(52px, 10vw, 112px); line-height: 1.02; font-weight: 700; l
 @keyframes blink { 0%, 30% { fill: #aeaeb2; } 55%, 100% { fill: #ff8a5c; } }
 @keyframes hop { 0%, 10% { transform: translateX(0); } 30%, 40% { transform: translateX(207px); } 60%, 70% { transform: translateX(262px); } 90%, 100% { transform: translateX(0); } }
 
+.lc-y { animation: lcy 1s linear infinite alternate; }
+.lc-y2 { animation: lcy 1.25s linear infinite alternate; }
+.lc-x { animation: lcx 5s linear infinite; }
+@keyframes lcy { to { transform: translateY(-148px); } }
+@keyframes lcx { to { transform: translateX(260px); } }
+.kw { fill: var(--rule); animation: kw 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes kw { 0%, 4% { fill: var(--rule); } 10%, 70% { fill: #e8590c; } 82%, 100% { fill: var(--rule); } }
+.drop { animation: drop 1.6s cubic-bezier(0.55, 0, 1, 0.45) infinite; }
+@keyframes drop { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 88% { transform: translateY(124px); opacity: 1; } 100% { transform: translateY(124px); opacity: 0; } }
+.rosette { transform-origin: 240px 110px; animation: spin360 40s linear infinite; }
+.bin { transform-origin: 130px 110px; animation: spin360 1.6s linear infinite; }
+.ripple { transform-origin: 130px 110px; animation: ripple 3s linear infinite; animation-delay: var(--d); }
+@keyframes ripple { 0% { transform: scale(0.25); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+
 @media (max-width: 760px) {
   .tiles { grid-template-columns: 1fr; padding: 0 14px; }
   .tile { border-radius: 22px; }
@@ -125,43 +139,59 @@ h1 { font-size: clamp(52px, 10vw, 112px); line-height: 1.02; font-weight: 700; l
   .facts b { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .glow, .blink, .hop, .fall, .pop, .needle, .ghost, .warp, .breathe, .earthspin, .orbE, .orbW { animation: none; }
+  .pulse, .glow, .blink, .hop, .fall, .pop, .needle, .ghost, .warp, .breathe, .earthspin, .orbE, .orbW, .lc-y, .lc-y2, .lc-x, .kw, .drop, .rosette, .bin, .ripple { animation: none; }
+  .kw { fill: #e8590c; }
+  .ripple { opacity: 0.4; transform: scale(0.6); }
   .needle { transform: rotate(86deg); }
   .ghost { transform: rotate(118deg); }
   .pop { opacity: 0; }
   .tile { transition: none; }
 }
 
+
 /* ===== RUNDGANG-NAVIGATION (rn-) ===== */
-:root { --rn-ink: #1d1d1f; --rn-muted: #6e6e73; --rn-bg: #f5f5f7; --rn-rule: #d2d2d7; }
-@media (prefers-color-scheme: dark) { :root { --rn-ink: #f5f5f7; --rn-muted: #a1a1a6; --rn-bg: #000000; --rn-rule: #424245; } }
+:root { --rn-ink: #1d1d1f; --rn-muted: #6e6e73; --rn-bg: #f5f5f7; --rn-panel: #ffffff; --rn-rule: #d2d2d7; --rn-hover: rgba(0, 0, 0, 0.05); }
+@media (prefers-color-scheme: dark) { :root { --rn-ink: #f5f5f7; --rn-muted: #a1a1a6; --rn-bg: #000000; --rn-panel: #1d1d1f; --rn-rule: #424245; --rn-hover: rgba(255, 255, 255, 0.08); } }
 .rn { position: relative; z-index: 40; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-.rn-bar { max-width: 1024px; margin: 0 auto; height: 48px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1; }
+.rn-bar { position: relative; max-width: 1024px; margin: 0 auto; height: 48px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1; }
 .rn-brand { font-weight: 600; color: var(--rn-ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-.rn-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-.rn-links a { color: var(--rn-ink); text-decoration: none; opacity: 0.72; white-space: nowrap; }
-.rn-links a:hover { opacity: 1; }
-.rn-links a[aria-current="page"] { opacity: 1; font-weight: 600; }
-.rn-toggle { display: none; position: relative; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; cursor: pointer; color: var(--rn-ink); }
-.rn-toggle span { position: absolute; left: 13px; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.rn-toggle span:first-child { top: 18px; }
-.rn-toggle span:last-child { top: 25px; }
-.rn-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-.rn-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-.rn-menu { display: none; position: absolute; left: 0; right: 0; top: 48px; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow-y: auto; background: var(--rn-bg); padding: 12px 22px 40px; }
-.rn-menu ul { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; }
-.rn-menu li + li { border-top: 1px solid var(--rn-rule); }
-.rn-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 4px; color: var(--rn-ink); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
-.rn-menu a small { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--rn-muted); white-space: nowrap; }
+.rn-right { display: flex; align-items: center; gap: 18px; }
+.rn-link { color: var(--rn-ink); text-decoration: none; opacity: 0.72; white-space: nowrap; }
+.rn-link:hover, .rn-link[aria-current="page"] { opacity: 1; }
+.rn-link[aria-current="page"] { font-weight: 600; }
+.rn-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; margin-right: -12px; border: 0; border-radius: 18px; background: none; cursor: pointer; color: var(--rn-ink); font: inherit; font-size: 14px; }
+.rn-toggle:hover { background: var(--rn-hover); }
+.rn-toggle .rn-cur { opacity: 0.72; }
+.rn-toggle .rn-ico { position: relative; width: 18px; height: 12px; }
+.rn-toggle .rn-ico span { position: absolute; left: 0; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rn-toggle .rn-ico span:first-child { top: 2px; }
+.rn-toggle .rn-ico span:last-child { top: 9px; }
+.rn-toggle[aria-expanded="true"] .rn-ico span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.rn-toggle[aria-expanded="true"] .rn-ico span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.rn-menu { display: none; }
+.rn-menu[data-open="true"] { display: block; }
+.rn-menu ul { list-style: none; margin: 0; padding: 0; }
+.rn-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; color: var(--rn-ink); text-decoration: none; }
+.rn-menu a small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--rn-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rn-menu a[aria-current="page"] { color: #0071e3; }
-html.rn-lock, html.rn-lock body { overflow: hidden; }
-@media (max-width: 880px) {
-  .rn-links { display: none; }
-  .rn-toggle { display: block; }
-  .rn-menu[data-open="true"] { display: block; }
+@media (prefers-color-scheme: dark) { .rn-menu a[aria-current="page"] { color: #2997ff; } }
+@media (min-width: 881px) {
+  .rn-menu { position: absolute; right: 10px; top: 46px; width: 560px; padding: 14px; border-radius: 18px; background: var(--rn-panel); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+  .rn-menu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+  .rn-menu a { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .rn-menu a:hover { background: var(--rn-hover); }
+  .rn-menu a small { min-width: 64px; }
 }
-@media (max-width: 400px) { .rn-bar { padding: 0 16px; } .rn-menu { padding: 8px 16px 40px; } }
-@media (prefers-reduced-motion: reduce) { .rn-toggle span { transition: none; } }
+@media (max-width: 880px) {
+  .rn-link, .rn-toggle .rn-cur { display: none; }
+  .rn-menu { position: absolute; left: 0; right: 0; top: 48px; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow-y: auto; background: var(--rn-bg); padding: 6px 22px 40px; }
+  .rn-menu ul { max-width: 640px; margin: 0 auto; }
+  .rn-menu li + li { border-top: 1px solid var(--rn-rule); }
+  .rn-menu a { padding: 12px 4px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -0.015em; }
+  html.rn-lock, html.rn-lock body { overflow: hidden; }
+}
+@media (max-width: 400px) { .rn-bar { padding: 0 16px; } .rn-menu { padding: 4px 16px 40px; } .rn-menu a { font-size: 21px; padding: 10px 2px; } }
+@media (prefers-reduced-motion: reduce) { .rn-toggle .rn-ico span { transition: none; } }
 /* ===== ENDE NAVIGATION ===== */
 </style>
 </head>
@@ -170,28 +200,27 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 <nav class="rn" aria-label="Rundgang">
   <div class="rn-bar">
     <a class="rn-brand" href="index.html">Alles relativ?</a>
-    <ul class="rn-links">
-      <li><a href="Zeitstrahl.html">Zeitstrahl</a></li>
-      <li><a href="Tempolimit.html">Tempolimit</a></li>
-      <li><a href="Myonen.html">Myonen</a></li>
-      <li><a href="Sternenflug.html">Sternenflug</a></li>
-      <li><a href="Schwarze-Loecher.html">Schwarze Löcher</a></li>
-      <li><a href="Atomuhren.html">Atomuhren</a></li>
-      <li><a href="GPS-Rechner.html">GPS-Rechner</a></li>
-    </ul>
-    <button class="rn-toggle" type="button" aria-expanded="false" aria-controls="rn-menu" aria-label="Menü öffnen"><span></span><span></span></button>
-  </div>
-  <div class="rn-menu" id="rn-menu" data-open="false">
+    <div class="rn-right">
+      <a class="rn-link" href="Zeitstrahl.html">Zeitstrahl</a>
+      <button class="rn-toggle" type="button" aria-expanded="false" aria-controls="rn-menu" aria-label="Stationsmenü öffnen"><span class="rn-cur">Stationen</span><span class="rn-ico" aria-hidden="true"><span></span><span></span></span></button>
+    </div>
+    <div class="rn-menu" id="rn-menu" data-open="false">
     <ul>
-      <li><a href="index.html" aria-current="page">Übersicht <small>Alle Stationen</small></a></li>
+      <li><a href="index.html" aria-current="page">Übersicht <small>Start</small></a></li>
       <li><a href="Zeitstrahl.html">Zeitstrahl <small>1687–1919</small></a></li>
       <li><a href="Tempolimit.html">Tempolimit <small>Station 1</small></a></li>
+      <li><a href="Lichtuhr.html">Lichtuhr <small>Station 2</small></a></li>
       <li><a href="Myonen.html">Myonen <small>Station 3</small></a></li>
       <li><a href="Sternenflug.html">Sternenflug <small>Station 4</small></a></li>
+      <li><a href="Energie.html">E = mc² <small>Station 5</small></a></li>
+      <li><a href="Aufzug.html">Aufzug <small>Station 6</small></a></li>
+      <li><a href="Raumzeit.html">Raumzeit <small>Station 7</small></a></li>
       <li><a href="Schwarze-Loecher.html">Schwarze Löcher <small>Station 8</small></a></li>
-      <li><a href="Atomuhren.html">Atomuhren <small>Station 9</small></a></li>
-      <li><a href="GPS-Rechner.html">GPS-Rechner <small>Station 9</small></a></li>
+      <li><a href="Atomuhren.html">Atomuhren <small>Station 9a</small></a></li>
+      <li><a href="GPS-Rechner.html">GPS-Rechner <small>Station 9b</small></a></li>
+      <li><a href="Gravitationswellen.html">Gravitationswellen <small>Station 10</small></a></li>
     </ul>
+    </div>
   </div>
 </nav>
 
@@ -248,6 +277,26 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
     </svg>
   </a>
 
+  <a class="tile dark" href="Lichtuhr.html">
+    <div class="tile-text">
+      <p class="kicker">Station 2 · Lichtuhr</p>
+      <h2>Bewegte Uhren gehen langsamer.</h2>
+      <p class="desc">Eine Uhr aus Licht und zwei Spiegeln – und warum Pythagoras die Zeitdehnung erklärt.</p>
+      <span class="cta">Ausprobieren</span>
+    </div>
+    <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
+      <path d="M190 184L255 36L320 184L385 36L450 184" fill="none" stroke="#64d2ff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+      <line x1="150" y1="20" x2="150" y2="200" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="3 5"/>
+      <rect x="76" y="26" width="48" height="5" rx="2.5" fill="#d1d1d6"/><rect x="76" y="189" width="48" height="5" rx="2.5" fill="#d1d1d6"/>
+      <circle class="lc-y" cx="100" cy="184" r="7" fill="#ffffff"/>
+      <g class="lc-x">
+        <rect x="166" y="26" width="48" height="5" rx="2.5" fill="#64d2ff"/><rect x="166" y="189" width="48" height="5" rx="2.5" fill="#64d2ff"/>
+        <circle class="lc-y2" cx="190" cy="184" r="7" fill="#64d2ff"/>
+      </g>
+      <g fill="#86868b" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle"><text x="100" y="214">ruht</text><text x="320" y="214">fliegt mit 60 % c</text></g>
+    </svg>
+  </a>
+
   <a class="tile dark" href="Myonen.html">
     <div class="tile-text">
       <p class="kicker">Station 3 · Myonen</p>
@@ -273,11 +322,11 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
     </svg>
   </a>
 
-  <a class="tile dark" href="Sternenflug.html">
+  <a class="tile light" href="Sternenflug.html">
     <div class="tile-text">
       <p class="kicker">Station 4 · Sternenflug</p>
       <h2>Ab zu den Sternen.</h2>
-      <p class="desc">Flieg fast mit Lichtgeschwindigkeit: Der Himmel verformt sich, und an Bord vergeht weniger Zeit.</p>
+      <p class="desc">Flieg fast mit Lichtgeschwindigkeit: Der Himmel verformt sich, an Bord vergeht weniger Zeit – und „gleichzeitig“ hängt vom Tempo ab.</p>
       <span class="cta">Losfliegen</span>
     </div>
     <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
@@ -321,6 +370,84 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
     </svg>
   </a>
 
+  <a class="tile light" href="Energie.html">
+    <div class="tile-text">
+      <p class="kicker">Station 5 · E = mc²</p>
+      <h2>Masse ist Energie.</h2>
+      <p class="desc">Wie lange ein großes Kraftwerk laufen müsste, um die Energie in dir zu liefern.</p>
+      <span class="cta">Ausrechnen</span>
+    </div>
+    <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
+      <polygon points="120,62 164,84 120,106 76,84" fill="#d1d1d6"/><polygon points="76,84 120,106 120,160 76,138" fill="#8e8e93"/><polygon points="164,84 120,106 120,160 164,138" fill="#aeaeb2"/>
+      <path d="M186 112h34m-10 -9l10 9l-10 9" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="kw" style="--i:0" cx="262" cy="62" r="9"/>
+      <circle class="kw" style="--i:1" cx="294" cy="62" r="9"/>
+      <circle class="kw" style="--i:2" cx="326" cy="62" r="9"/>
+      <circle class="kw" style="--i:3" cx="358" cy="62" r="9"/>
+      <circle class="kw" style="--i:4" cx="390" cy="62" r="9"/>
+      <circle class="kw" style="--i:5" cx="422" cy="62" r="9"/>
+      <circle class="kw" style="--i:6" cx="262" cy="94" r="9"/>
+      <circle class="kw" style="--i:7" cx="294" cy="94" r="9"/>
+      <circle class="kw" style="--i:8" cx="326" cy="94" r="9"/>
+      <circle class="kw" style="--i:9" cx="358" cy="94" r="9"/>
+      <circle class="kw" style="--i:10" cx="390" cy="94" r="9"/>
+      <circle class="kw" style="--i:11" cx="422" cy="94" r="9"/>
+      <circle class="kw" style="--i:12" cx="262" cy="126" r="9"/>
+      <circle class="kw" style="--i:13" cx="294" cy="126" r="9"/>
+      <circle class="kw" style="--i:14" cx="326" cy="126" r="9"/>
+      <circle class="kw" style="--i:15" cx="358" cy="126" r="9"/>
+      <circle class="kw" style="--i:16" cx="390" cy="126" r="9"/>
+      <circle class="kw" style="--i:17" cx="422" cy="126" r="9"/>
+      <circle class="kw" style="--i:18" cx="262" cy="158" r="9"/>
+      <circle class="kw" style="--i:19" cx="294" cy="158" r="9"/>
+      <circle class="kw" style="--i:20" cx="326" cy="158" r="9"/>
+      <circle class="kw" style="--i:21" cx="358" cy="158" r="9"/>
+      <circle class="kw" style="--i:22" cx="390" cy="158" r="9"/>
+      <circle class="kw" style="--i:23" cx="422" cy="158" r="9"/>
+      <g style="fill:var(--muted)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle"><text x="120" y="190">1 Gramm</text><text x="342" y="210">≈ 24 Stunden Großkraftwerk</text></g>
+    </svg>
+  </a>
+
+  <a class="tile dark" href="Aufzug.html">
+    <div class="tile-text">
+      <p class="kicker">Station 6 · Äquivalenzprinzip</p>
+      <h2>Einsteins glücklichster Gedanke.</h2>
+      <p class="desc">Eine Kabine ohne Fenster: Stehst du auf der Erde oder fliegst du in einer Rakete? Rate mit.</p>
+      <span class="cta">Einsteigen</span>
+    </div>
+    <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
+      <rect x="186" y="18" width="108" height="184" rx="12" fill="#1c1c1e" stroke="#48484a" stroke-width="2"/>
+      <g stroke="#d1d1d6" stroke-width="4" stroke-linecap="round" fill="none"><path d="M226 96v48M226 108l-18 16M226 108l18 16M226 144l-12 42M226 144l12 42"/></g>
+      <circle cx="226" cy="82" r="11" fill="#d1d1d6"/>
+      <rect x="206" y="188" width="40" height="6" rx="3" fill="#48484a"/>
+      <circle class="drop" cx="270" cy="60" r="7" fill="#64d2ff"/>
+      <g fill="#a1a1a6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="19" font-weight="600" text-anchor="middle"><text x="96" y="116">Erde?</text><text x="384" y="116">Rakete?</text></g>
+    </svg>
+  </a>
+
+  <a class="tile dark" href="Raumzeit.html">
+    <div class="tile-text">
+      <p class="kicker">Station 7 · Gekrümmte Raumzeit</p>
+      <h2>Schwerkraft ist gekrümmte Raumzeit.</h2>
+      <p class="desc">Warum sich die Bahn des Merkur dreht – und parallele Wege sich trotzdem treffen.</p>
+      <span class="cta">Ausprobieren</span>
+    </div>
+    <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
+      <defs><radialGradient id="g-sun"><stop offset="0" stop-color="#ffd60a"/><stop offset="0.35" stop-color="#ff9f0a" stop-opacity="0.6"/><stop offset="1" stop-color="#ff9f0a" stop-opacity="0"/></radialGradient></defs>
+      <g class="rosette">
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.14" stroke-width="1.6" transform="rotate(0 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.24" stroke-width="1.6" transform="rotate(45 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.34" stroke-width="1.6" transform="rotate(90 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.44" stroke-width="1.6" transform="rotate(135 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.54" stroke-width="1.6" transform="rotate(180 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.64" stroke-width="1.6" transform="rotate(225 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.74" stroke-width="1.6" transform="rotate(270 240 110)"/>
+        <ellipse cx="213" cy="110" rx="76" ry="71" fill="none" stroke="#ff9f0a" stroke-opacity="0.84" stroke-width="1.6" transform="rotate(315 240 110)"/>
+      </g>
+      <circle cx="240" cy="110" r="26" fill="url(#g-sun)"/><circle cx="240" cy="110" r="8" fill="#ffd60a"/>
+    </svg>
+  </a>
+
   <a class="tile light" href="Schwarze-Loecher.html">
     <div class="tile-text">
       <p class="kicker">Station 8 · Schwarze Löcher</p>
@@ -343,7 +470,7 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 
   <a class="tile light" href="Atomuhren.html">
     <div class="tile-text">
-      <p class="kicker">Station 9 · Atomuhren</p>
+      <p class="kicker">Station 9a · Atomuhren</p>
       <h2>Einmal um die Welt mit vier Atomuhren.</h2>
       <p class="desc">Ostwärts geht die Uhr nach, westwärts vor: das Experiment von 1971 zum Nachrechnen.</p>
       <span class="cta">Ausprobieren</span>
@@ -364,7 +491,7 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 
   <a class="tile dark" href="GPS-Rechner.html">
     <div class="tile-text">
-      <p class="kicker">Station 9 · GPS-Rechner</p>
+      <p class="kicker">Station 9b · GPS-Rechner</p>
       <h2>GPS ohne Einstein?</h2>
       <p class="desc">Sieh zu, wie weit dein Navi danebenläge, wenn niemand die Relativitätstheorie einrechnet.</p>
       <span class="cta">Ausprobieren</span>
@@ -387,6 +514,27 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
       <circle cx="240" cy="150" r="5.5" fill="#fff"/>
     </svg>
   </a>
+
+  <a class="tile dark wide" href="Gravitationswellen.html">
+    <div class="tile-text">
+      <p class="kicker">Station 10 · Gravitationswellen</p>
+      <h2>Die Raumzeit zittert.</h2>
+      <p class="desc">Zwei Schwarze Löcher verschmelzen. Hör dir das Signal an, such es im Rauschen – und erfahre, was Hannover damit zu tun hat.</p>
+      <span class="cta">Hinhören</span>
+    </div>
+    <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
+      <defs><linearGradient id="g-chirp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#64d2ff"/><stop offset="0.6" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient></defs>
+      <circle class="ripple" style="--d:0s" cx="130" cy="110" r="92" fill="none" stroke="#bf5af2" stroke-width="2"/>
+      <circle class="ripple" style="--d:-1s" cx="130" cy="110" r="92" fill="none" stroke="#bf5af2" stroke-width="2"/>
+      <circle class="ripple" style="--d:-2s" cx="130" cy="110" r="92" fill="none" stroke="#bf5af2" stroke-width="2"/>
+      <g class="bin">
+        <circle cx="113" cy="110" r="12" fill="#000" stroke="#ff9f0a" stroke-width="2.5"/>
+        <circle cx="149" cy="110" r="10" fill="#000" stroke="#ff375f" stroke-width="2.5"/>
+      </g>
+      <path d="M262.0 109.8 L262.4 109.4 L262.7 109.0 L263.1 108.6 L263.4 108.2 L263.8 107.8 L264.1 107.4 L264.5 107.0 L264.8 106.6 L265.2 106.2 L265.5 105.8 L265.9 105.4 L266.2 105.1 L266.6 104.7 L266.9 104.4 L267.3 104.1 L267.6 103.7 L268.0 103.4 L268.3 103.1 L268.7 102.9 L269.0 102.6 L269.4 102.4 L269.7 102.1 L270.1 101.9 L270.4 101.7 L270.8 101.5 L271.1 101.3 L271.5 101.2 L271.8 101.1 L272.2 100.9 L272.5 100.8 L272.9 100.8 L273.2 100.7 L273.6 100.7 L273.9 100.7 L274.3 100.7 L274.6 100.7 L275.0 100.7 L275.3 100.8 L275.7 100.9 L276.0 101.0 L276.4 101.1 L276.7 101.2 L277.1 101.4 L277.4 101.6 L277.8 101.8 L278.2 102.0 L278.5 102.2 L278.9 102.4 L279.2 102.7 L279.6 103.0 L279.9 103.3 L280.3 103.6 L280.6 103.9 L281.0 104.3 L281.3 104.6 L281.7 105.0 L282.0 105.4 L282.4 105.8 L282.7 106.2 L283.1 106.6 L283.4 107.0 L283.8 107.4 L284.1 107.9 L284.5 108.3 L284.8 108.8 L285.2 109.2 L285.5 109.7 L285.9 110.1 L286.2 110.6 L286.6 111.0 L286.9 111.5 L287.3 111.9 L287.6 112.4 L288.0 112.8 L288.3 113.2 L288.7 113.7 L289.0 114.1 L289.4 114.5 L289.7 114.9 L290.1 115.3 L290.4 115.7 L290.8 116.1 L291.1 116.4 L291.5 116.8 L291.8 117.1 L292.2 117.4 L292.5 117.7 L292.9 118.0 L293.2 118.3 L293.6 118.5 L294.0 118.7 L294.3 118.9 L294.7 119.1 L295.0 119.3 L295.4 119.4 L295.7 119.5 L296.1 119.6 L296.4 119.7 L296.8 119.7 L297.1 119.8 L297.5 119.8 L297.8 119.7 L298.2 119.7 L298.5 119.6 L298.9 119.5 L299.2 119.4 L299.6 119.3 L299.9 119.1 L300.3 118.9 L300.6 118.7 L301.0 118.5 L301.3 118.2 L301.7 118.0 L302.0 117.7 L302.4 117.4 L302.7 117.0 L303.1 116.7 L303.4 116.3 L303.8 115.9 L304.1 115.5 L304.5 115.1 L304.8 114.7 L305.2 114.2 L305.5 113.8 L305.9 113.3 L306.2 112.8 L306.6 112.4 L306.9 111.9 L307.3 111.4 L307.6 110.9 L308.0 110.4 L308.3 109.9 L308.7 109.4 L309.0 108.8 L309.4 108.3 L309.8 107.8 L310.1 107.3 L310.5 106.8 L310.8 106.4 L311.2 105.9 L311.5 105.4 L311.9 104.9 L312.2 104.5 L312.6 104.1 L312.9 103.7 L313.3 103.2 L313.6 102.9 L314.0 102.5 L314.3 102.1 L314.7 101.8 L315.0 101.5 L315.4 101.2 L315.7 101.0 L316.1 100.7 L316.4 100.5 L316.8 100.3 L317.1 100.2 L317.5 100.0 L317.8 99.9 L318.2 99.8 L318.5 99.8 L318.9 99.8 L319.2 99.8 L319.6 99.8 L319.9 99.9 L320.3 99.9 L320.6 100.1 L321.0 100.2 L321.3 100.4 L321.7 100.6 L322.0 100.8 L322.4 101.1 L322.7 101.4 L323.1 101.7 L323.4 102.0 L323.8 102.4 L324.1 102.7 L324.5 103.1 L324.8 103.6 L325.2 104.0 L325.6 104.5 L325.9 105.0 L326.3 105.5 L326.6 106.0 L327.0 106.5 L327.3 107.0 L327.7 107.6 L328.0 108.1 L328.4 108.7 L328.7 109.3 L329.1 109.9 L329.4 110.4 L329.8 111.0 L330.1 111.6 L330.5 112.2 L330.8 112.7 L331.2 113.3 L331.5 113.9 L331.9 114.4 L332.2 114.9 L332.6 115.5 L332.9 116.0 L333.3 116.5 L333.6 116.9 L334.0 117.4 L334.3 117.8 L334.7 118.2 L335.0 118.6 L335.4 118.9 L335.7 119.3 L336.1 119.6 L336.4 119.8 L336.8 120.1 L337.1 120.3 L337.5 120.5 L337.8 120.6 L338.2 120.7 L338.5 120.8 L338.9 120.8 L339.2 120.8 L339.6 120.8 L339.9 120.7 L340.3 120.6 L340.6 120.5 L341.0 120.3 L341.4 120.1 L341.7 119.8 L342.1 119.6 L342.4 119.2 L342.8 118.9 L343.1 118.5 L343.5 118.1 L343.8 117.7 L344.2 117.2 L344.5 116.7 L344.9 116.2 L345.2 115.7 L345.6 115.1 L345.9 114.5 L346.3 113.9 L346.6 113.3 L347.0 112.7 L347.3 112.0 L347.7 111.4 L348.0 110.7 L348.4 110.0 L348.7 109.4 L349.1 108.7 L349.4 108.0 L349.8 107.4 L350.1 106.7 L350.5 106.0 L350.8 105.4 L351.2 104.8 L351.5 104.2 L351.9 103.6 L352.2 103.0 L352.6 102.5 L352.9 102.0 L353.3 101.5 L353.6 101.0 L354.0 100.6 L354.3 100.2 L354.7 99.9 L355.0 99.5 L355.4 99.3 L355.7 99.0 L356.1 98.8 L356.4 98.7 L356.8 98.6 L357.2 98.5 L357.5 98.5 L357.9 98.5 L358.2 98.6 L358.6 98.7 L358.9 98.8 L359.3 99.1 L359.6 99.3 L360.0 99.6 L360.3 100.0 L360.7 100.4 L361.0 100.8 L361.4 101.3 L361.7 101.8 L362.1 102.3 L362.4 102.9 L362.8 103.5 L363.1 104.2 L363.5 104.8 L363.8 105.5 L364.2 106.3 L364.5 107.0 L364.9 107.8 L365.2 108.5 L365.6 109.3 L365.9 110.1 L366.3 110.9 L366.6 111.7 L367.0 112.5 L367.3 113.3 L367.7 114.1 L368.0 114.8 L368.4 115.6 L368.7 116.3 L369.1 117.0 L369.4 117.7 L369.8 118.3 L370.1 118.9 L370.5 119.5 L370.8 120.0 L371.2 120.5 L371.5 120.9 L371.9 121.3 L372.2 121.6 L372.6 121.9 L373.0 122.1 L373.3 122.3 L373.7 122.4 L374.0 122.4 L374.4 122.4 L374.7 122.3 L375.1 122.2 L375.4 122.0 L375.8 121.7 L376.1 121.4 L376.5 121.0 L376.8 120.5 L377.2 120.0 L377.5 119.4 L377.9 118.8 L378.2 118.1 L378.6 117.4 L378.9 116.6 L379.3 115.8 L379.6 115.0 L380.0 114.1 L380.3 113.2 L380.7 112.2 L381.0 111.3 L381.4 110.3 L381.7 109.3 L382.1 108.3 L382.4 107.4 L382.8 106.4 L383.1 105.4 L383.5 104.5 L383.8 103.5 L384.2 102.7 L384.5 101.8 L384.9 101.0 L385.2 100.2 L385.6 99.5 L385.9 98.9 L386.3 98.3 L386.6 97.8 L387.0 97.3 L387.3 97.0 L387.7 96.7 L388.0 96.5 L388.4 96.4 L388.8 96.3 L389.1 96.4 L389.5 96.6 L389.8 96.8 L390.2 97.2 L390.5 97.6 L390.9 98.1 L391.2 98.7 L391.6 99.4 L391.9 100.2 L392.3 101.1 L392.6 102.0 L393.0 103.0 L393.3 104.1 L393.7 105.2 L394.0 106.4 L394.4 107.6 L394.7 108.8 L395.1 110.1 L395.4 111.4 L395.8 112.7 L396.1 113.9 L396.5 115.2 L396.8 116.4 L397.2 117.7 L397.5 118.8 L397.9 119.9 L398.2 120.9 L398.6 121.9 L398.9 122.7 L399.3 123.5 L399.6 124.1 L400.0 124.6 L400.3 125.0 L400.7 125.3 L401.0 125.4 L401.4 125.4 L401.7 125.2 L402.1 124.9 L402.4 124.4 L402.8 123.8 L403.1 123.0 L403.5 122.1 L403.8 121.0 L404.2 119.8 L404.6 118.4 L404.9 116.9 L405.3 115.4 L405.6 113.7 L406.0 111.9 L406.3 110.1 L406.7 108.3 L407.0 106.4 L407.4 104.6 L407.7 102.7 L408.1 100.9 L408.4 99.2 L408.8 97.6 L409.1 96.2 L409.5 94.9 L409.8 93.7 L410.2 92.8 L410.5 92.1 L410.9 91.7 L411.2 91.6 L411.6 91.7 L411.9 92.2 L412.3 93.0 L412.6 94.2 L413.0 95.7 L413.3 97.5 L413.7 99.6 L414.0 102.1 L414.4 104.9 L414.7 107.9 L415.1 111.1 L415.4 114.4 L415.8 117.8 L416.1 121.3 L416.5 124.6 L416.8 127.8 L417.2 130.6 L417.5 133.0 L417.9 134.7 L418.2 135.5 L418.6 135.4 L418.9 133.8 L419.3 130.6 L419.6 125.3 L420.0 116.9 L420.6 106.4 L421.2 97.5 L421.8 91.0 L422.4 87.2 L423.0 86.1 L423.6 87.5 L424.2 91.0 L424.8 95.8 L425.4 101.5 L426.1 107.3 L426.7 112.7 L427.3 117.1 L427.9 120.2 L428.5 121.9 L429.1 122.3 L429.7 121.4 L430.3 119.5 L430.9 116.9 L431.5 113.9 L432.1 110.9 L432.7 108.2 L433.3 106.1 L433.9 104.5 L434.5 103.8 L435.1 103.7 L435.7 104.2 L436.3 105.3 L436.9 106.7 L437.5 108.2 L438.2 109.7 L438.8 111.1 L439.4 112.2 L440.0 112.9 L440.6 113.2 L441.2 113.2 L441.8 112.9 L442.4 112.3 L443.0 111.6 L443.6 110.8 L444.2 110.0 L444.8 109.3 L445.4 108.8 L446.0 108.5 L446.6 108.3 L447.2 108.3 L447.8 108.5 L448.4 108.9 L449.0 109.2 L449.6 109.7 L450.3 110.1 L450.9 110.4 L451.5 110.7 L452.1 110.8 L452.7 110.9 L453.3 110.8 L453.9 110.7 L454.5 110.6 L455.1 110.4 L455.7 110.1" fill="none" stroke="url(#g-chirp)" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="359" y="204" text-anchor="middle" fill="#86868b" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13" font-weight="600">14.09.2015 · 35 → 250 Hz in 0,2 s</text>
+    </svg>
+  </a>
 </main>
 
 <section class="about" aria-labelledby="h-about">
@@ -402,19 +550,21 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 <footer class="foot">Ein Rundgang zur Relativitätstheorie. Alle Seiten laufen auch ohne Internet, auf Tablet, Laptop und Handy.</footer>
 
 <script>
-/* Rundgang-Navigation: Menü auf schmalen Bildschirmen */
+/* Rundgang-Navigation: Stationsmenü */
 (function () {
   var b = document.querySelector('.rn-toggle'), m = document.getElementById('rn-menu');
   if (!b || !m) return;
+  function narrow() { return window.innerWidth <= 880; }
   function set(open) {
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    b.setAttribute('aria-label', open ? 'Stationsmenü schließen' : 'Stationsmenü öffnen');
     m.setAttribute('data-open', open ? 'true' : 'false');
-    document.documentElement.classList.toggle('rn-lock', open);
+    document.documentElement.classList.toggle('rn-lock', open && narrow());
   }
-  b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (b.getAttribute('aria-expanded') === 'true' && !m.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 880) set(false); });
+  window.addEventListener('resize', function () { if (b.getAttribute('aria-expanded') === 'true') set(true); });
 })();
 </script>
 </body>

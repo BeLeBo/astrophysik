@@ -246,38 +246,66 @@ body { margin: 0; background: var(--zs-bg); }
   .zs-event { opacity: 1; transform: none; transition: none; }
   .zs-dot, .zs-more, .zs-plus { transition: none; }
 }
+.zs-wstage { position: relative; }
+.zs-wstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.zs-wctl { padding: 18px 32px 0; }
+.zs-wlab { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; }
+.zs-wlab span { font-weight: 400; color: var(--zs-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.zs-wout { margin: 4px 0 0; font-size: 15px; color: var(--zs-muted); min-height: 2.9em; }
+.zs-root input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; margin: 2px 0 0; cursor: pointer; }
+.zs-root input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--zs-blue) 0 var(--p, 0%), var(--zs-seg) var(--p, 0%) 100%); }
+.zs-root input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--zs-seg); }
+.zs-root input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--zs-blue); }
+.zs-root input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12); }
+.zs-root input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12); }
+@media (max-width: 820px) { .zs-wctl { padding: 16px 22px 0; } }
+@media (max-width: 560px) { .zs-wstage { aspect-ratio: 4 / 3; } .zs-wlab { display: block; } .zs-wlab span { display: block; } }
 /* ===== ZEITSTRAHL: STYLES ENDE ===== */
 
+
 /* ===== RUNDGANG-NAVIGATION (rn-) ===== */
-:root { --rn-ink: #1d1d1f; --rn-muted: #6e6e73; --rn-bg: #f5f5f7; --rn-rule: #d2d2d7; }
-@media (prefers-color-scheme: dark) { :root { --rn-ink: #f5f5f7; --rn-muted: #a1a1a6; --rn-bg: #000000; --rn-rule: #424245; } }
+:root { --rn-ink: #1d1d1f; --rn-muted: #6e6e73; --rn-bg: #f5f5f7; --rn-panel: #ffffff; --rn-rule: #d2d2d7; --rn-hover: rgba(0, 0, 0, 0.05); }
+@media (prefers-color-scheme: dark) { :root { --rn-ink: #f5f5f7; --rn-muted: #a1a1a6; --rn-bg: #000000; --rn-panel: #1d1d1f; --rn-rule: #424245; --rn-hover: rgba(255, 255, 255, 0.08); } }
 .rn { position: relative; z-index: 40; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-.rn-bar { max-width: 1024px; margin: 0 auto; height: 48px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1; }
+.rn-bar { position: relative; max-width: 1024px; margin: 0 auto; height: 48px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1; }
 .rn-brand { font-weight: 600; color: var(--rn-ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-.rn-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-.rn-links a { color: var(--rn-ink); text-decoration: none; opacity: 0.72; white-space: nowrap; }
-.rn-links a:hover { opacity: 1; }
-.rn-links a[aria-current="page"] { opacity: 1; font-weight: 600; }
-.rn-toggle { display: none; position: relative; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; cursor: pointer; color: var(--rn-ink); }
-.rn-toggle span { position: absolute; left: 13px; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.rn-toggle span:first-child { top: 18px; }
-.rn-toggle span:last-child { top: 25px; }
-.rn-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-.rn-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-.rn-menu { display: none; position: absolute; left: 0; right: 0; top: 48px; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow-y: auto; background: var(--rn-bg); padding: 12px 22px 40px; }
-.rn-menu ul { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; }
-.rn-menu li + li { border-top: 1px solid var(--rn-rule); }
-.rn-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 4px; color: var(--rn-ink); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
-.rn-menu a small { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--rn-muted); white-space: nowrap; }
+.rn-right { display: flex; align-items: center; gap: 18px; }
+.rn-link { color: var(--rn-ink); text-decoration: none; opacity: 0.72; white-space: nowrap; }
+.rn-link:hover, .rn-link[aria-current="page"] { opacity: 1; }
+.rn-link[aria-current="page"] { font-weight: 600; }
+.rn-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; margin-right: -12px; border: 0; border-radius: 18px; background: none; cursor: pointer; color: var(--rn-ink); font: inherit; font-size: 14px; }
+.rn-toggle:hover { background: var(--rn-hover); }
+.rn-toggle .rn-cur { opacity: 0.72; }
+.rn-toggle .rn-ico { position: relative; width: 18px; height: 12px; }
+.rn-toggle .rn-ico span { position: absolute; left: 0; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rn-toggle .rn-ico span:first-child { top: 2px; }
+.rn-toggle .rn-ico span:last-child { top: 9px; }
+.rn-toggle[aria-expanded="true"] .rn-ico span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.rn-toggle[aria-expanded="true"] .rn-ico span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.rn-menu { display: none; }
+.rn-menu[data-open="true"] { display: block; }
+.rn-menu ul { list-style: none; margin: 0; padding: 0; }
+.rn-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; color: var(--rn-ink); text-decoration: none; }
+.rn-menu a small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--rn-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rn-menu a[aria-current="page"] { color: #0071e3; }
-html.rn-lock, html.rn-lock body { overflow: hidden; }
-@media (max-width: 880px) {
-  .rn-links { display: none; }
-  .rn-toggle { display: block; }
-  .rn-menu[data-open="true"] { display: block; }
+@media (prefers-color-scheme: dark) { .rn-menu a[aria-current="page"] { color: #2997ff; } }
+@media (min-width: 881px) {
+  .rn-menu { position: absolute; right: 10px; top: 46px; width: 560px; padding: 14px; border-radius: 18px; background: var(--rn-panel); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+  .rn-menu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+  .rn-menu a { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .rn-menu a:hover { background: var(--rn-hover); }
+  .rn-menu a small { min-width: 64px; }
 }
-@media (max-width: 400px) { .rn-bar { padding: 0 16px; } .rn-menu { padding: 8px 16px 40px; } }
-@media (prefers-reduced-motion: reduce) { .rn-toggle span { transition: none; } }
+@media (max-width: 880px) {
+  .rn-link, .rn-toggle .rn-cur { display: none; }
+  .rn-menu { position: absolute; left: 0; right: 0; top: 48px; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow-y: auto; background: var(--rn-bg); padding: 6px 22px 40px; }
+  .rn-menu ul { max-width: 640px; margin: 0 auto; }
+  .rn-menu li + li { border-top: 1px solid var(--rn-rule); }
+  .rn-menu a { padding: 12px 4px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -0.015em; }
+  html.rn-lock, html.rn-lock body { overflow: hidden; }
+}
+@media (max-width: 400px) { .rn-bar { padding: 0 16px; } .rn-menu { padding: 4px 16px 40px; } .rn-menu a { font-size: 21px; padding: 10px 2px; } }
+@media (prefers-reduced-motion: reduce) { .rn-toggle .rn-ico span { transition: none; } }
 /* ===== ENDE NAVIGATION ===== */
 </style>
 </head>
@@ -288,28 +316,27 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
   <nav class="rn" aria-label="Rundgang">
   <div class="rn-bar">
     <a class="rn-brand" href="index.html">Alles relativ?</a>
-    <ul class="rn-links">
-      <li><a href="Zeitstrahl.html" aria-current="page">Zeitstrahl</a></li>
-      <li><a href="Tempolimit.html">Tempolimit</a></li>
-      <li><a href="Myonen.html">Myonen</a></li>
-      <li><a href="Sternenflug.html">Sternenflug</a></li>
-      <li><a href="Schwarze-Loecher.html">Schwarze Löcher</a></li>
-      <li><a href="Atomuhren.html">Atomuhren</a></li>
-      <li><a href="GPS-Rechner.html">GPS-Rechner</a></li>
-    </ul>
-    <button class="rn-toggle" type="button" aria-expanded="false" aria-controls="rn-menu" aria-label="Menü öffnen"><span></span><span></span></button>
-  </div>
-  <div class="rn-menu" id="rn-menu" data-open="false">
+    <div class="rn-right">
+      <a class="rn-link" href="Zeitstrahl.html" aria-current="page">Zeitstrahl</a>
+      <button class="rn-toggle" type="button" aria-expanded="false" aria-controls="rn-menu" aria-label="Stationsmenü öffnen"><span class="rn-cur">Stationen</span><span class="rn-ico" aria-hidden="true"><span></span><span></span></span></button>
+    </div>
+    <div class="rn-menu" id="rn-menu" data-open="false">
     <ul>
-      <li><a href="index.html">Übersicht <small>Alle Stationen</small></a></li>
+      <li><a href="index.html">Übersicht <small>Start</small></a></li>
       <li><a href="Zeitstrahl.html" aria-current="page">Zeitstrahl <small>1687–1919</small></a></li>
       <li><a href="Tempolimit.html">Tempolimit <small>Station 1</small></a></li>
+      <li><a href="Lichtuhr.html">Lichtuhr <small>Station 2</small></a></li>
       <li><a href="Myonen.html">Myonen <small>Station 3</small></a></li>
       <li><a href="Sternenflug.html">Sternenflug <small>Station 4</small></a></li>
+      <li><a href="Energie.html">E = mc² <small>Station 5</small></a></li>
+      <li><a href="Aufzug.html">Aufzug <small>Station 6</small></a></li>
+      <li><a href="Raumzeit.html">Raumzeit <small>Station 7</small></a></li>
       <li><a href="Schwarze-Loecher.html">Schwarze Löcher <small>Station 8</small></a></li>
-      <li><a href="Atomuhren.html">Atomuhren <small>Station 9</small></a></li>
-      <li><a href="GPS-Rechner.html">GPS-Rechner <small>Station 9</small></a></li>
+      <li><a href="Atomuhren.html">Atomuhren <small>Station 9a</small></a></li>
+      <li><a href="GPS-Rechner.html">GPS-Rechner <small>Station 9b</small></a></li>
+      <li><a href="Gravitationswellen.html">Gravitationswellen <small>Station 10</small></a></li>
     </ul>
+    </div>
   </div>
 </nav>
 
@@ -528,6 +555,202 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 <!-- ===== ZEITSTRAHL: INHALT ENDE ===== -->
 
 <script>
+/* ===== RUNDGANG-BAUSTEINE: Lichtuhr und Raumzeit-Diagramm ===== */
+(function () {
+  'use strict';
+  var FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif";
+  var NB = ' ';
+  function fmt(x, d) { var p = Math.abs(x).toFixed(d).split('.'); return (x < 0 ? '−' : '') + p[0] + (d > 0 ? ',' + p[1] : ''); }
+  function trim0(s) { return s.indexOf(',') < 0 ? s : s.replace(/0+$/, '').replace(/,$/, ''); }
+  function setupCanvas(canvas, onResize) {
+    var ctx = canvas.getContext('2d'), box = { w: 0, h: 0 };
+    function resize() {
+      var r = canvas.parentNode.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      box.w = r.width; box.h = r.height;
+      canvas.width = Math.round(box.w * dpr); canvas.height = Math.round(box.h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); onResize();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentNode); else window.addEventListener('resize', resize);
+    return { ctx: ctx, box: box, resize: resize };
+  }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- Lichtuhr: ruhende und bewegte Uhr nebeneinander ---------- */
+  window.RelLightClock = function (canvas, opts) {
+    opts = opts || {};
+    var S = { beta: opts.beta || 0.6, t: 0, rest: 0, move: 0, xm: 0, trail: [], paused: false };
+    var cv = setupCanvas(canvas, draw), ctx = cv.ctx, box = cv.box, last = null;
+    var PERIOD = opts.period || 1.3;                     // Sekunden für einen Tick der ruhenden Uhr
+    function gamma() { return 1 / Math.sqrt(1 - S.beta * S.beta); }
+    function geo() {
+      var w = box.w, h = box.h, small = w < 460;
+      var top = small ? 46 : 58, bot = h - (small ? 30 : 38), split = w * 0.34;
+      return { w: w, h: h, small: small, top: top, bot: bot, hgt: bot - top, split: split, mw: small ? 34 : 50 };
+    }
+    // Photonenhöhe (0 unten, 1 oben) aus der Phase einer Uhr
+    function height(phase) { var f = phase - Math.floor(phase); return f < 0.5 ? f * 2 : 2 - f * 2; }
+    function clock(x, G, color, label, ticks, sub) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x - G.mw / 2 + 4, G.top); ctx.lineTo(x - G.mw / 2 + 4, G.bot); ctx.moveTo(x + G.mw / 2 - 4, G.top); ctx.lineTo(x + G.mw / 2 - 4, G.bot); ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - G.mw / 2, G.top); ctx.lineTo(x + G.mw / 2, G.top); ctx.moveTo(x - G.mw / 2, G.bot); ctx.lineTo(x + G.mw / 2, G.bot); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f5f5f7'; ctx.font = '600 ' + (G.small ? 12 : 13) + 'px ' + FONT;
+      ctx.fillText(label, x, G.top - (G.small ? 26 : 32));
+      ctx.fillStyle = 'rgba(245,245,247,0.62)'; ctx.font = '500 ' + (G.small ? 11 : 12) + 'px ' + FONT;
+      ctx.fillText(sub, x, G.top - (G.small ? 12 : 16));
+      ctx.fillStyle = '#f5f5f7'; ctx.font = '600 ' + (G.small ? 12 : 13) + 'px ' + FONT;
+      ctx.fillText(ticks + (ticks === 1 ? ' Tick' : ' Ticks'), x, G.bot + (G.small ? 20 : 26));
+    }
+    function photon(x, y, glow) {
+      ctx.fillStyle = 'rgba(' + glow + ',0.25)'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.2832); ctx.fill();
+    }
+    function draw() {
+      if (!box.w) return;
+      var G = geo(), g = gamma();
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.w, G.h);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.setLineDash([3, 5]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(G.split, 12); ctx.lineTo(G.split, G.h - 12); ctx.stroke(); ctx.setLineDash([]);
+      // ruhende Uhr
+      var xr = G.split / 2, yr = G.bot - height(S.t / PERIOD) * G.hgt;
+      clock(xr, G, '#d1d1d6', 'Uhr ruht', S.rest, 'tickt normal');
+      photon(xr, yr, '255,255,255');
+      // bewegte Uhr: Spur
+      var span = G.w - G.split, x0 = G.split + G.mw;
+      ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      for (var i = 1; i < S.trail.length; i++) {
+        var a = S.trail[i - 1], b = S.trail[i];
+        if (b[0] < a[0]) continue;
+        ctx.strokeStyle = 'rgba(100,210,255,' + (0.12 + 0.7 * i / S.trail.length) + ')';
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      var xm = x0 + (S.xm % Math.max(1, span - 2 * G.mw));
+      var ym = G.bot - height(S.t / (PERIOD * g)) * G.hgt;
+      clock(xm, G, '#64d2ff', 'Uhr fliegt', S.move, trim0(fmt(S.beta * 100, 0)) + NB + '% der Lichtgeschw.');
+      photon(xm, ym, '100,210,255');
+    }
+    function step(dt) {
+      var G = geo(), g = gamma();
+      var prevR = Math.floor(S.t / PERIOD), prevM = Math.floor(S.t / (PERIOD * g));
+      S.t += dt;
+      if (Math.floor(S.t / PERIOD) > prevR) S.rest++;
+      if (Math.floor(S.t / (PERIOD * g)) > prevM) S.move++;
+      var cpx = 2 * G.hgt / PERIOD, span = Math.max(1, G.w - G.split - 2 * G.mw);
+      var before = S.xm % span;
+      S.xm += S.beta * cpx * dt;
+      if (S.xm % span < before) S.trail = [];
+      var x0 = G.split + G.mw, xm = x0 + (S.xm % span), ym = G.bot - height(S.t / (PERIOD * g)) * G.hgt;
+      S.trail.push([xm, ym]); if (S.trail.length > 160) S.trail.shift();
+    }
+    function frame(ts) {
+      var live = !S.paused && (!opts.isLive || opts.isLive());
+      if (!live || reduce) { last = null; requestAnimationFrame(frame); return; }
+      if (last === null) last = ts;
+      var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+      step(dt); draw();
+      if (opts.onTick) opts.onTick(S.rest, S.move);
+      requestAnimationFrame(frame);
+    }
+    cv.resize(); requestAnimationFrame(frame);
+    return {
+      set: function (b) { S.beta = Math.max(0, Math.min(0.995, b)); S.trail = []; draw(); },
+      reset: function () { S.t = 0; S.rest = 0; S.move = 0; S.xm = 0; S.trail = []; draw(); if (opts.onTick) opts.onTick(0, 0); },
+      pause: function (p) { S.paused = p; },
+      ticks: function () { return [S.rest, S.move]; },
+      gamma: gamma
+    };
+  };
+
+  /* ---------- Raumzeit-Diagramm: zwei Blitze, Anna steht, Ben fährt ---------- */
+  window.RelMinkowski = function (canvas, opts) {
+    opts = opts || {};
+    var S = { beta: opts.beta || 0.5 };
+    var cv = setupCanvas(canvas, draw), ctx = cv.ctx, box = cv.box;
+    var XA = -1, XB = 1, TE = 1.6;                       // Blitze bei x = ∓1 Lichtsekunde, t = 1,6 s
+    function draw() {
+      if (!box.w) return;
+      var w = box.w, h = box.h, small = w < 520, fs = small ? 11 : 12.5;
+      var padL = 14, padR = 14, padT = small ? 30 : 34, padB = small ? 26 : 30;
+      var T = 3.4, X = Math.max(2.2, T * (w - padL - padR) / (h - padT - padB) / 2);
+      var sc = Math.min((w - padL - padR) / (2 * X), (h - padT - padB) / T);
+      var ox = w / 2, oy = h - padB;
+      function P(x, t) { return [ox + x * sc, oy - t * sc]; }
+      function line(x1, t1, x2, t2, color, width, dash) {
+        var a = P(x1, t1), b = P(x2, t2);
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      function text(s, x, t, color, align, dy, weight) {
+        var p = P(x, t); ctx.fillStyle = color; ctx.textAlign = align || 'left';
+        ctx.font = (weight || 500) + ' ' + fs + 'px ' + FONT; ctx.fillText(s, p[0], p[1] + (dy || 0));
+      }
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+      // Gitter
+      for (var gx = -Math.floor(X); gx <= X; gx++) line(gx, 0, gx, T, 'rgba(255,255,255,0.06)', 1);
+      for (var gt = 1; gt <= T; gt++) line(-X, gt, X, gt, 'rgba(255,255,255,0.06)', 1);
+      line(-X, 0, X, 0, 'rgba(255,255,255,0.35)', 1.2);
+      // Achsenbeschriftung
+      ctx.fillStyle = 'rgba(245,245,247,0.55)'; ctx.font = '500 ' + fs + 'px ' + FONT; ctx.textAlign = 'left';
+      ctx.fillText('↑ Zeit', 10, 18); ctx.textAlign = 'right'; ctx.fillText('Ort →', w - 10, h - 8);
+      // Licht
+      line(0, 0, -T, T, 'rgba(100,210,255,0.7)', 1.5, [5, 5]); line(0, 0, T, T, 'rgba(100,210,255,0.7)', 1.5, [5, 5]);
+      if (small) { text('Licht (immer 45°)', 0.62, 0.32, '#64d2ff', 'left', 0); }
+      else { var lt = Math.min(X, T) * 0.82; text('Licht (immer 45°)', -lt + 0.12, lt, '#64d2ff', 'left', 0); }
+      // Anna: steht still
+      line(0, 0, 0, T, '#d1d1d6', 2.5);
+      text('Anna steht', 0.08, T - 0.18, '#d1d1d6', 'left', 0, 600);
+      line(-X, TE, X, TE, 'rgba(209,209,214,0.55)', 1.5, [2, 4]);
+      if (!small) text('gleichzeitig für Anna', -X + 0.1, TE + 0.08, 'rgba(209,209,214,0.85)', 'left', -2);
+      // Ben: fährt mit beta
+      var b = S.beta, tEnd = Math.min(T, X / Math.max(0.01, Math.abs(b)));
+      line(0, 0, b * tEnd, tEnd, '#ff9f0a', 3);
+      text('Ben fährt', b * tEnd * 0.92 + (b >= 0 ? 0.1 : -0.1), tEnd * 0.92, '#ff9f0a', b >= 0 ? 'left' : 'right', 0, 600);
+      // Bens Gleichzeitigkeitslinie durch B: t = TE + b (x − XB)
+      var tl = TE + b * (-X - XB), tr = TE + b * (X - XB);
+      line(-X, tl, X, tr, 'rgba(255,159,10,0.85)', 1.8, [6, 5]);
+      var lx = b >= 0 ? X - 0.1 : -X + 0.1;
+      if (!small) text('gleichzeitig für Ben', lx, TE + b * (lx - XB) + 0.14, '#ff9f0a', b >= 0 ? 'right' : 'left', 0);
+      // Abstand bei A
+      var tBenA = TE + b * (XA - XB);
+      if (Math.abs(b) > 0.03) {
+        var p1 = P(XA - 0.12, tBenA), p2 = P(XA - 0.12, TE);
+        ctx.strokeStyle = '#ffd60a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        text(b > 0 ? 'für Ben später' : 'für Ben früher', XA - 0.2, (tBenA + TE) / 2, '#ffd60a', 'right', 4);
+      }
+      // Auf schmalen Flächen: Legende statt Beschriftung an den Linien
+      if (small) {
+        var lgx = 10, lgy = 30;
+        ctx.fillStyle = 'rgba(0,0,0,0.78)'; ctx.fillRect(lgx - 4, lgy - 6, 150, 40);
+        ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(209,209,214,0.85)'; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(lgx, lgy + 4); ctx.lineTo(lgx + 22, lgy + 4); ctx.stroke();
+        ctx.strokeStyle = '#ff9f0a'; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(lgx, lgy + 22); ctx.lineTo(lgx + 22, lgy + 22); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign = 'left'; ctx.font = '500 ' + fs + 'px ' + FONT;
+        ctx.fillStyle = 'rgba(209,209,214,0.95)'; ctx.fillText('gleichzeitig für Anna', lgx + 30, lgy + 8);
+        ctx.fillStyle = '#ff9f0a'; ctx.fillText('gleichzeitig für Ben', lgx + 30, lgy + 26);
+      }
+      // Blitze
+      [[XA, 'A'], [XB, 'B']].forEach(function (e) {
+        var p = P(e[0], TE);
+        ctx.fillStyle = 'rgba(255,214,10,0.25)'; ctx.beginPath(); ctx.arc(p[0], p[1], 13, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = '#ffd60a'; ctx.beginPath();
+        ctx.moveTo(p[0] + 2, p[1] - 9); ctx.lineTo(p[0] - 5, p[1] + 1); ctx.lineTo(p[0], p[1] + 1); ctx.lineTo(p[0] - 2, p[1] + 9); ctx.lineTo(p[0] + 5, p[1] - 1); ctx.lineTo(p[0], p[1] - 1); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#f5f5f7'; ctx.font = '700 ' + (fs + 1) + 'px ' + FONT; ctx.textAlign = 'center';
+        ctx.fillText('Blitz ' + e[1], p[0], p[1] - 18);
+      });
+    }
+    cv.resize();
+    return {
+      set: function (b) { S.beta = Math.max(-0.9, Math.min(0.9, b)); draw(); },
+      // Zeitunterschied für Ben in Sekunden: t'(A) − t'(B) bei 2 Lichtsekunden Abstand
+      dt: function () { var b = S.beta; return 2 * b / Math.sqrt(1 - b * b); }
+    };
+  };
+})();
+/* ===== ENDE BAUSTEINE ===== */
+
+</script>
+<script>
 /* ===== ZEITSTRAHL: SKRIPT START ===== */
 (function () {
   'use strict';
@@ -548,10 +771,11 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
       title: 'Maßstäbe schrumpfen, Uhren brauchen eine Ortszeit.',
       text: 'Lorentz hält am unbewegten Äther fest und erklärt den fehlenden Ätherwind mit einer kühnen Annahme: Körper, die sich durch den Äther bewegen, ziehen sich in Bewegungsrichtung zusammen. Für bewegte Beobachter führt er außerdem eine eigene „Ortszeit“ ein.',
       more: 'Aus diesen Ideen entwickelt er bis 1904 die Lorentz-Transformation. Sie rechnet Orts- und Zeitangaben zwischen bewegten Beobachtern um. Die Formeln stimmen bereits – nur die Deutung fehlt noch: Für Lorentz ist die Ortszeit ein Rechentrick, die „wahre“ Zeit bleibt die des Äthers.' },
-    { id: 'einstein', year: 1905, cat: 'srt', art: 'einstein1905', who: 'Albert Einstein',
+    { id: 'einstein', year: 1905, cat: 'srt', art: 'einstein1905', widget: 'lightclock', who: 'Albert Einstein',
       title: 'Die spezielle Relativitätstheorie.',
       text: 'Ein 26-jähriger Angestellter des Berner Patentamts baut alles auf zwei Prinzipien auf: Die Naturgesetze gelten für alle gleichförmig bewegten Beobachter gleich, und Licht ist für alle gleich schnell. Daraus leitet er die Lorentz-Transformation neu her – ganz ohne Äther.',
-      more: 'Der Äther wird damit überflüssig. Galileis Relativitätsprinzip bleibt bestehen, aber seine Regel, Geschwindigkeiten einfach zu addieren, gilt nur noch näherungsweise für kleine Geschwindigkeiten. Bewegte Uhren gehen langsamer, bewegte Maßstäbe sind kürzer, und „gleichzeitig“ hängt vom Beobachter ab. Wenige Monate später folgt E = mc².' },
+      more: 'Der Äther wird damit überflüssig. Galileis Relativitätsprinzip bleibt bestehen, aber seine Regel, Geschwindigkeiten einfach zu addieren, gilt nur noch näherungsweise für kleine Geschwindigkeiten. Bewegte Uhren gehen langsamer, bewegte Maßstäbe sind kürzer, und „gleichzeitig“ hängt vom Beobachter ab. Wenige Monate später folgt E = mc².',
+      link: { href: 'Lichtuhr.html', label: 'Station 2: Die Lichtuhr genauer ansehen' } },
     { id: 'poincare', year: 1905, cat: 'art', art: 'poincare', who: 'Henri Poincaré',
       title: 'Die Idee der Gravitationswellen.',
       text: 'Im selben Sommer überlegt der Mathematiker Henri Poincaré: Wenn nichts schneller ist als das Licht, kann auch die Schwerkraft nicht ohne Verzögerung wirken. Er vermutet, dass sie sich wie Licht als Welle ausbreitet, und spricht von „ondes gravifiques“.',
@@ -565,10 +789,11 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
       text: 'Aus dem Äquivalenzprinzip folgt sofort etwas Unerhörtes: Uhren gehen umso langsamer, je tiefer sie in einem Schwerefeld stecken. Auf dem Berg vergeht die Zeit schneller als im Tal.',
       more: 'Diese gravitative Zeitdilatation ist winzig, aber messbar: Atomuhren weisen sie heute schon bei Höhenunterschieden von weniger als einem Meter nach. Bei GPS-Satelliten macht sie rund 45 Mikrosekunden pro Tag aus.',
       link: { href: 'GPS-Rechner.html', label: 'Im GPS-Rechner ausprobieren' } },
-    { id: 'minkowski', year: 1908, cat: 'srt', art: 'minkowski', who: 'Hermann Minkowski',
+    { id: 'minkowski', year: 1908, cat: 'srt', art: 'minkowski', widget: 'minkowski', who: 'Hermann Minkowski',
       title: 'Raum und Zeit verschmelzen zur Raumzeit.',
-      text: 'Einsteins früherer Mathematikprofessor gibt der Theorie ihre Geometrie: Raum und Zeit bilden gemeinsam eine vierdimensionale Raumzeit. Was der eine Beobachter als reinen Abstand im Raum misst, ist für den anderen zum Teil Zeit.',
-      more: 'In Minkowskis Diagrammen wird jede Bewegung zu einer Linie durch die Raumzeit, der Weltlinie. Das Licht zieht die Grenze dessen, was ein Ereignis überhaupt beeinflussen kann. Einstein hält diese Mathematik zunächst für überflüssig – wenige Jahre später ist die Raumzeit das Fundament seiner Gravitationstheorie.' },
+      text: 'Einsteins früherer Mathematikprofessor zeichnet Raum und Zeit in ein gemeinsames Bild: nach rechts der Ort, nach oben die Zeit. Im Bild oben schlagen zwei Blitze für Anna, die still steht, gleichzeitig ein. Für Ben, der vorbeifährt, kippt die Linie „gleichzeitig“ – und die Blitze sind es plötzlich nicht mehr.',
+      more: 'In Minkowskis Diagrammen wird jede Bewegung zu einer Linie durch die Raumzeit, der Weltlinie. Das Licht zieht die Grenze dessen, was ein Ereignis überhaupt beeinflussen kann. Einstein hält diese Mathematik zunächst für überflüssig – wenige Jahre später ist die Raumzeit das Fundament seiner Gravitationstheorie.',
+      link: { href: 'Sternenflug.html#gleichzeitig', label: 'Station 4: Gleichzeitigkeit ausprobieren' } },
     { id: 'lichtablenkung', year: 1911, cat: 'art', art: 'lichtablenkung', who: 'Albert Einstein',
       title: 'Schwerkraft lenkt Licht ab.',
       text: 'In Prag rechnet Einstein vor: Ein Lichtstrahl, der dicht an der Sonne vorbeiläuft, wird von ihrer Schwerkraft abgelenkt. Sterne neben der Sonne müssten deshalb leicht verschoben erscheinen – sichtbar nur bei einer Sonnenfinsternis.',
@@ -625,7 +850,17 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
       '</div></div>';
     var stage = a.querySelector('.zs-stage');
     var tpl = ev.art && $('zs-art-' + ev.art);
-    if (tpl && tpl.content) stage.appendChild(tpl.content.cloneNode(true));
+    if (ev.widget) {
+      stage.classList.add('zs-wstage');
+      stage.innerHTML = '<canvas role="img" aria-label="' + (ev.widget === 'lightclock' ? 'Ruhende und fliegende Lichtuhr im Vergleich' : 'Raumzeit-Diagramm mit zwei Blitzen, Anna und Ben') + '"></canvas>';
+      var ctl = document.createElement('div'); ctl.className = 'zs-wctl';
+      ctl.innerHTML = ev.widget === 'lightclock'
+        ? '<label class="zs-wlab">Tempo der fliegenden Uhr <span></span></label><input type="range" min="0" max="99" step="1" value="60" aria-label="Tempo der fliegenden Uhr"><p class="zs-wout" aria-live="polite"></p>'
+        : '<label class="zs-wlab">Tempo von Ben <span></span></label><input type="range" min="-80" max="80" step="1" value="50" aria-label="Tempo von Ben"><p class="zs-wout" aria-live="polite"></p>';
+      stage.parentNode.insertBefore(ctl, stage.nextSibling);
+      ev.ctl = ctl;
+    }
+    else if (tpl && tpl.content) stage.appendChild(tpl.content.cloneNode(true));
     else stage.innerHTML = '<div class="zs-fallback" aria-hidden="true">' + ev.year + '</div>';
     var wg = stage.querySelector('[data-zs-warp]');
     if (wg) warpGrid(wg);
@@ -638,6 +873,7 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
     });
     list.appendChild(a);
     ev.node = a;
+    if (ev.widget) mountWidget(ev, stage);
   });
   var empty = document.createElement('p');
   empty.className = 'zs-empty';
@@ -773,6 +1009,38 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
     goTo(vis[next]);
   });
 
+
+  /* ---------- Interaktive Bühnen (1905 Lichtuhr, 1908 Raumzeit-Diagramm) ---------- */
+  function wfmt(x, d) { var p = Math.abs(x).toFixed(d).split('.'); return p[0] + (d > 0 ? ',' + p[1] : ''); }
+  function mountWidget(ev, stage) {
+    var canvas = stage.querySelector('canvas'), input = ev.ctl.querySelector('input'), lab = ev.ctl.querySelector('.zs-wlab span'), out = ev.ctl.querySelector('.zs-wout');
+    function prog() { input.style.setProperty('--p', ((input.value - input.min) / (input.max - input.min) * 100) + '%'); }
+    if (ev.widget === 'lightclock') {
+      var lastT = '';
+      var lc = window.RelLightClock(canvas, { beta: 0.6, isLive: function () { return stage.classList.contains('zs-live'); },
+        onTick: function (r, m) { var t = r + '/' + m; if (t !== lastT) { lastT = t; text(); } } });
+      var text = function () {
+        var b = input.value / 100, g = lc.gamma(), t = lc.ticks();
+        lab.textContent = input.value + ' % der Lichtgeschwindigkeit';
+        out.textContent = (b === 0 ? 'Beide Uhren ruhen und ticken gleich schnell.' : 'Die fliegende Uhr tickt ' + wfmt(g, g < 10 ? 2 : 1) + '-mal langsamer. Ihr Lichtpuls muss den schrägen, längeren Weg nehmen.')
+          + ' Bisher: ' + t[0] + ' zu ' + t[1] + ' Ticks.';
+        input.setAttribute('aria-valuetext', input.value + ' Prozent der Lichtgeschwindigkeit');
+      };
+      input.addEventListener('input', function () { lc.set(input.value / 100); lc.reset(); prog(); text(); });
+      prog(); text();
+    } else {
+      var mk = window.RelMinkowski(canvas, { beta: 0.5 });
+      var mtext = function () {
+        var v = +input.value, dt = mk.dt();
+        lab.textContent = (v === 0 ? 'steht still' : Math.abs(v) + ' % der Lichtgeschwindigkeit nach ' + (v > 0 ? 'rechts' : 'links'));
+        out.textContent = v === 0 ? 'Ben steht auch still: Für beide schlagen die Blitze gleichzeitig ein.'
+          : 'Die Blitze sind 600 000 km voneinander entfernt. Für Ben schlägt Blitz ' + (v > 0 ? 'B' : 'A') + ' ' + wfmt(Math.abs(dt), 2) + ' Sekunden vor Blitz ' + (v > 0 ? 'A' : 'B') + ' ein. Für Anna gleichzeitig.';
+        input.setAttribute('aria-valuetext', lab.textContent);
+      };
+      input.addEventListener('input', function () { mk.set(input.value / 100); prog(); mtext(); });
+      prog(); mtext();
+    }
+  }
   /* ---------- Einblenden und Animationen nur im sichtbaren Bereich ---------- */
   var revealObs = null, liveObs = null;
   function setLive(stage, on) {
@@ -804,19 +1072,21 @@ html.rn-lock, html.rn-lock body { overflow: hidden; }
 /* ===== ZEITSTRAHL: SKRIPT ENDE ===== */
 </script>
 <script>
-/* Rundgang-Navigation: Menü auf schmalen Bildschirmen */
+/* Rundgang-Navigation: Stationsmenü */
 (function () {
   var b = document.querySelector('.rn-toggle'), m = document.getElementById('rn-menu');
   if (!b || !m) return;
+  function narrow() { return window.innerWidth <= 880; }
   function set(open) {
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    b.setAttribute('aria-label', open ? 'Stationsmenü schließen' : 'Stationsmenü öffnen');
     m.setAttribute('data-open', open ? 'true' : 'false');
-    document.documentElement.classList.toggle('rn-lock', open);
+    document.documentElement.classList.toggle('rn-lock', open && narrow());
   }
-  b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (b.getAttribute('aria-expanded') === 'true' && !m.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 880) set(false); });
+  window.addEventListener('resize', function () { if (b.getAttribute('aria-expanded') === 'true') set(true); });
 })();
 </script>
 </body>
