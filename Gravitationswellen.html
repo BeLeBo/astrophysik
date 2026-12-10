@@ -318,7 +318,7 @@ table.data td.em { font-weight: 700; }
       <canvas id="cv" role="img" aria-label="Zwei Schwarze Löcher umkreisen sich, ein Ring aus Teilchen wird abwechselnd gestreckt und gestaucht"></canvas>
       <button class="glass" id="pause" type="button" style="right:12px;top:12px">Pause</button>
     </div>
-    <figcaption>Der Ring aus Teilchen zeigt, was eine Gravitationswelle tut: Sie streckt den Raum in eine Richtung und staucht ihn quer dazu – immer im Wechsel.</figcaption>
+    <figcaption>Der Ring aus Teilchen zeigt, was eine Gravitationswelle tut: Sie streckt den Raum in eine Richtung und staucht ihn quer dazu – immer im Wechsel. Die blauen Ellipsen zeigen, wie weit.</figcaption>
   </figure>
   <div class="panel">
     <p class="label">So stark änderte sich LIGOs 4 km lange Messstrecke</p>
@@ -392,7 +392,7 @@ table.data td.em { font-weight: 700; }
     <p>Einstein sagte Gravitationswellen 1916 voraus, hielt sie aber für zu schwach, um sie je zu messen. Einen indirekten Beweis lieferte ein 1974 entdeckter Doppelpulsar: Messungen über viele Jahre zeigen, dass seine Umlaufbahn genau so schrumpft, wie es die abgestrahlten Wellen verlangen. 2017 gab es für die direkte Messung den Physik-Nobelpreis.</p>
     <h3>Was hier vereinfacht ist</h3>
     <ul>
-      <li>Die Verformung im Bild ist rund 10<sup>20</sup>-fach übertrieben, der Film läuft stark verlangsamt.</li>
+      <li>Die Verformung im Bild ist je nach Regler bis zu 6·10<sup>20</sup>-fach übertrieben, der Film läuft stark verlangsamt.</li>
       <li>Ton und Messdaten im Spiel sind nachgebaut. Echte Detektoren finden Signale, indem sie die Daten mit Tausenden berechneten Vorlagen vergleichen.</li>
     </ul>
     <p class="consts">Quellen: Max-Planck-Institut für Gravitationsphysik (AEI) Hannover, LIGO Scientific Collaboration (2016).</p>
@@ -468,9 +468,16 @@ table.data td.em { font-weight: 700; }
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, 6.2832); ctx.stroke();
     }
     // Ring aus Teilchen
-    var Rr = m * 0.36, h = (state.amp / 100) * 0.45 * Math.sqrt(I.h) * Math.cos(2 * state.phase), N = 28;
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.setLineDash([3, 5]); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+    var env = I.stage === 'in' ? 0.45 + 0.55 * I.h : I.h;                 // Stärke der Welle am Ring
+    var Rr = m * 0.34, hmax = (state.amp / 100) * 0.6 * env, h = hmax * Math.cos(2 * state.phase), N = 28;
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.setLineDash([3, 5]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, 6.2832); ctx.stroke();
+    if (hmax > 0.01) {                                                     // so weit wird höchstens gestreckt
+      ctx.strokeStyle = 'rgba(100,210,255,0.3)';
+      ctx.beginPath(); ctx.ellipse(cx, cy, Rr * (1 + hmax / 2), Rr * (1 - hmax / 2), 0, 0, 6.2832); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx, cy, Rr * (1 - hmax / 2), Rr * (1 + hmax / 2), 0, 0, 6.2832); ctx.stroke();
+    }
+    ctx.setLineDash([]);
     for (var j = 0; j < N; j++) {
       var th = j / N * 2 * Math.PI, x = Rr * Math.cos(th), y = Rr * Math.sin(th);
       var px = cx + x * (1 + h / 2), py = cy - y * (1 - h / 2);
@@ -549,7 +556,8 @@ table.data td.em { font-weight: 700; }
 
   function renderAmp() {
     var el = $('amp'); el.value = state.amp; el.style.setProperty('--p', state.amp + '%');
-    $('l-a').innerHTML = state.amp === 0 ? 'aus – so sähe es in echt aus' : 'rund 10<sup>20</sup>-fach übertrieben';
+    var f = state.amp * 6e18, ex = Math.floor(Math.log10(f || 1)), mant = (f / Math.pow(10, ex)).toFixed(1).replace('.', ',').replace(',0', '');
+    $('l-a').innerHTML = state.amp === 0 ? 'aus – so sähe es in echt aus' : (mant === '1' ? '' : mant + '·') + '10<sup>' + ex + '</sup>-fach übertrieben';
     el.setAttribute('aria-valuetext', state.amp + ' Prozent');
   }
   $('amp').addEventListener('input', function (e) { state.amp = +e.target.value; renderAmp(); draw(); });
