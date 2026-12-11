@@ -20,6 +20,6 @@ Ein interaktiver Rundgang durch Einsteins spezielle und allgemeine Relativitäts
 | `GPS-Rechner.html` | Station 9b: Wie weit läge GPS ohne Relativitätstheorie daneben? |
 | `Gravitationswellen.html` | Station 10: Verschmelzende Schwarze Löcher, Chirp-Ton, Signal im Rauschen, Forschung in Hannover |
 
-Für das Design wurde KI zur Hilfe genommen (Claude von Anthropic).
+Für das Design und zum Beheben von Fehlern wurde KI zur Hilfe genommen (Claude von Anthropic).
 
 Jede Seite ist eine einzelne HTML-Datei ohne externe Abhängigkeiten (Schriften eingebettet) und läuft auch offline.
