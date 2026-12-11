@@ -400,10 +400,11 @@ table.data td.em { font-weight: 700; }
 <details class="card deep">
   <summary><span>Tiefer graben: die Rechnung hinter dem Sternenflug</span><span class="plus" aria-hidden="true"></span></summary>
   <div class="deep-body">
-    <h3>Reisezeit und Zwillinge</h3>
+    <h3>Reisezeit und Zwillingsparadoxon</h3>
     <p>Für eine Strecke d mit dem Tempo v vergeht auf der Erde die Zeit t = d / v. An Bord geht die Uhr um den Lorentz-Faktor langsamer:</p>
     <span class="formula">t<sub>Bord</sub> = t<sub>Erde</sub> / γ &nbsp;&nbsp;mit&nbsp;&nbsp; γ = 1 / √(1 − v²/c²)</span>
     <p>Aus Sicht der Reisenden ist dafür die Strecke kürzer: d<sub>Bord</sub> = d / γ. Beispiel: Mit 90&nbsp;% der Lichtgeschwindigkeit zu Proxima Centauri und zurück vergehen auf der Erde 9,4 Jahre, an Bord nur 4,1.</p>
+    <p>Das Gedankenexperiment heißt Zwillingsparadoxon. Einstein beschrieb es schon 1905 mit zwei Uhren: Eine Uhr, die wegfliegt und zurückkommt, geht danach nach. Paul Langevin erzählte es 1911 mit einem Raumfahrer, der nach zwei Jahren an Bord auf eine um 200 Jahre gealterte Erde zurückkehrt. Ab etwa 1918 sprach man von Zwillingen, weil man so den Altersunterschied am besten sieht.</p>
     <p>Warum altert nicht der Zwilling auf der Erde langsamer? Weil nur das Raumschiff umkehrt und dabei sein Bezugssystem wechselt. Im Raumzeit-Diagramm (siehe „Gleichzeitig? Kommt drauf an.“ und Zeitstrahl 1908) ist der gerade Weg der Erde der mit der längsten Eigenzeit.</p>
 
     <h3>Sterne nach vorn: Aberration</h3>
@@ -608,7 +609,8 @@ table.data td.em { font-weight: 700; }
   function render() {
     var P = phys(state.s), earth = 2 * state.d / P.beta, ship = earth / P.gamma;
     $('r-big').textContent = fmtYears(ship);
-    $('r-compare').textContent = 'Auf der Erde vergehen ' + fmtYears(earth) + '. Dein Zwilling ist bei deiner Rückkehr ' + fmtYears(earth - ship) + ' älter als du.';
+    var diff = fmtYears(earth - ship);
+    $('r-compare').textContent = 'Stell dir vor, dein Zwilling bleibt auf der Erde. Dort vergehen ' + fmtYears(earth) + ' – bei deiner Rückkehr ist dein Zwilling also ' + (diff === fmtYears(earth) ? 'fast ' : '') + diff + ' älter als du.';
     $('s-b').textContent = pctFromGap(P.gap);
     $('s-g').innerHTML = P.gamma < 10 ? trim0(fmt(P.gamma, 2)) : (P.gamma < 1e4 ? fmt(sig3(P.gamma), 0) : fmt(Math.round(P.gamma / 100) * 100, 0));
     $('s-d').textContent = fmtDist(state.d / P.gamma);
